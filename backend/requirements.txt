@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+httpx
+pydantic
+python-multipart
+openpyxl
+reportlab
+apscheduler
+xlrd

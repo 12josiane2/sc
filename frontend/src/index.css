@@ -1,0 +1,51 @@
+:root {
+  --primary: #5B5FE9;
+  --primary-hover: #4A4ED4;
+  --primary-dark: #3730A3;
+  --primary-light: #DCE5F8;
+  --primary-soft: #EEF2FF;
+
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --sidebar-bg: #DCE5F8;
+
+  --text: #1F2937;
+  --text-muted: #64748B;
+  --text-dim: #94A3B8;
+
+  --border: #E5E7EB;
+  --border-soft: #F1F5F9;
+
+  --status-success: #16A34A;
+  --status-success-bg: #DCFCE7;
+  --status-info: #2563EB;
+  --status-info-bg: #DBEAFE;
+  --status-warning: #F59E0B;
+  --status-warning-bg: #FEF3C7;
+  --status-danger: #EF4444;
+  --status-danger-bg: #FEE2E2;
+
+  --status-mint: #B8E5D0;
+  --status-sky: #B5DDF0;
+  --status-peach: #FFB99F;
+  --status-pending-bg: #FFE0DE;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Inline alignment for Lucide icons used next to text (replaces former emojis) */
+svg.lucide {
+  vertical-align: -0.15em;
+  display: inline-block;
+}

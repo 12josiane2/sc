@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>SYNCLEAN</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#92400e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SYNCLEAN" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #root { min-height: 100vh; padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+    /* ── Mobile responsive overrides ── */
+    @media (max-width: 768px) {
+      /* Reduce all paddings */
+      main { padding: 12px !important; }
+
+      /* Tables : scroll horizontal */
+      table { font-size: 11px !important; }
+      th, td { padding: 6px 4px !important; }
+
+      /* Main content grids → stack (but NOT inner stats grids) */
+      main > div > div[style*="grid-template-columns: repeat(auto"],
+      main > div > div[style*="gridTemplateColumns"],
+      div[style*="repeat(auto-fill"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* KPI grids → 2 columns instead of 4 */
+      div[style*="repeat(4"] {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+
+      /* Input & selects plus gros pour le touch */
+      input, select, textarea {
+        font-size: 16px !important; /* Évite le zoom auto iOS */
+        min-height: 44px;
+      }
+
+      /* Boutons touch-friendly */
+      button {
+        min-height: 36px;
+      }
+
+      /* Headers & titles smaller */
+      h1 { font-size: 22px !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+  <script>
+    // Register service worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

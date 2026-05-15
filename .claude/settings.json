@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "PowerShell(python -m venv backend\\\\venv)",
+      "PowerShell(npm --prefix frontend install)",
+      "PowerShell(backend\\\\venv\\\\Scripts\\\\python.exe -m pip install --upgrade pip)",
+      "PowerShell(backend\\\\venv\\\\Scripts\\\\python.exe -m pip install -r backend\\\\requirements.txt)",
+      "PowerShell(backend\\\\venv\\\\Scripts\\\\python.exe -c \"import fastapi, uvicorn, sqlalchemy, httpx, pydantic, openpyxl, reportlab, apscheduler, xlrd; import multipart; print\\('Backend imports OK:', fastapi.__version__\\)\")",
+      "PowerShell($env:PYTHONIOENCODING='utf-8'; & \"$PWD\\\\backend\\\\venv\\\\Scripts\\\\python.exe\" backend\\\\seed.py)"
+    ]
+  }
+}

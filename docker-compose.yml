@@ -1,0 +1,51 @@
+services:
+
+  # ─────────────────────────────────────────
+  # BACKEND — FastAPI / Python
+  # ─────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: synclean-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./backend/files:/app/files
+    environment:
+      - PYTHONUNBUFFERED=1
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    networks:
+      - synclean-network
+    extra_hosts:
+      - "smtp.gmail.com:108.177.15.108"
+
+  # ─────────────────────────────────────────
+  # FRONTEND — React (Vite)
+  # ─────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: synclean-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - synclean-network
+
+# ─────────────────────────────────────────
+# RÉSEAU INTERNE
+# ─────────────────────────────────────────
+networks:
+  synclean-network:
+    driver: bridge

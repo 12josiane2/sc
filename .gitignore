@@ -1,0 +1,112 @@
+# ─── Base de données (contient les données clients) ──────────────────
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+calsync.db
+calsync_backup.db
+
+# ─── Backups ─────────────────────────────────────────────────────────
+backup/
+backups/
+Backup/
+*.backup
+*.bak
+*.old
+*_backup.*
+*_bak.*
+
+# ─── Données sensibles & credentials ─────────────────────────────────
+tokens.json
+reset_tokens.json
+smtp_config.json
+.env
+.env.local
+.env.production
+
+# ─── Fichiers de configuration runtime ───────────────────────────────
+# Ces fichiers contiennent des paramètres saisis dans l'app (SMTP, planning, etc.)
+# Décommente la ligne app_config.json si elle contient des credentials
+app_config.json
+schedule_config.json
+last_imports.json
+
+# ─── Fichiers de config métier (à garder si tu veux templater) ───────
+# Décommente si tu veux versionner les listes par défaut
+# staff_config.json
+# lists_config.json
+# admin_info.json
+
+# ─── Uploads & exports utilisateurs ──────────────────────────────────
+photos_menage/
+factures/
+uploads/
+exports/
+
+# ─── Python ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ─── Node / Frontend ─────────────────────────────────────────────────
+node_modules/
+.pnp/
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+dist/
+build/
+.next/
+.nuxt/
+
+# ─── IDE / Éditeurs ──────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ─── OS ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ─── Logs ────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Installeurs & binaires lourds ───────────────────────────────────
+*.msi
+*.exe
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.iso
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# Config runtime (cr��e par le frontend, propre � chaque environnement)
+staff_config.json
+admin_info.json
+lists_config.json

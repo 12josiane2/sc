@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "PowerShell(npm --prefix frontend install lucide-react)",
+      "PowerShell(Copy-Item frontend\\\\src\\\\App.jsx frontend\\\\src\\\\App.jsx.bak -Force)",
+      "PowerShell(\"Backup OK\")",
+      "PowerShell(Copy-Item frontend\\\\src\\\\App.jsx.bak frontend\\\\src\\\\App.jsx -Force)",
+      "PowerShell(\"Restored\")",
+      "PowerShell(node replace_emojis.cjs)",
+      "PowerShell(npm --prefix frontend run build 2>&1)",
+      "Bash(awk 'NR==8897,NR==8915' frontend/src/App.jsx)",
+      "Bash(grep -c 'D{\"\\\\\\\\u00e9\"}penses' frontend/src/App.jsx)",
+      "Bash(xxd)",
+      "Bash(backend/venv/Scripts/python.exe)",
+      "Bash(powershell -NoProfile -Command \"Get-Item 'c:\\\\Users\\\\ALOPRO\\\\Desktop\\\\ALOPRO_COORDINATION\\\\sc\\\\frontend\\\\src\\\\App.jsx','c:\\\\Users\\\\ALOPRO\\\\Desktop\\\\ALOPRO_COORDINATION\\\\sc\\\\frontend\\\\src\\\\App.css' | Select-Object Name,Length\")",
+      "Bash(npm run *)"
+    ]
+  }
+}
